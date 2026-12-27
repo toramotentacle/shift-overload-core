@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: shift-overload-soc
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: node --check serve.cjs && node check.cjs
+    startCommand: node serve.cjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: OC_FRAME_ANCESTORS
+        value: "'self' https://*.wix.com https://*.wixsite.com https://*.wixstudio.com https://*.eduovisual.com"
